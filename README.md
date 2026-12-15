@@ -4,7 +4,7 @@ SplitSync is a group expense-sharing app built with Python, Streamlit, and SQLit
 
 ## Live Demo & Sample Credentials
 
-- **Live App:** https://splitsync-fpc7tehaae6ihe2jmnnf5e.streamlit.app/
+- **Live App:** https://splitsyncc.streamlit.app/
 - **Username:** `user1`
 - **Email:** `user1@splitsync.app`
 - **Password:** `password123`
