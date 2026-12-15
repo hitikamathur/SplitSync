@@ -3,8 +3,10 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
+import auth
 import database
 import logic
+import seed
 from email_service import send_payment_reminder_email
 
 
@@ -92,6 +94,16 @@ class SplitSyncCoreTests(unittest.TestCase):
         self.assertTrue(result["success"])
         self.assertNotIn("<script>", result["html_body"])
         self.assertIn("&lt;script&gt;", result["html_body"])
+
+    def test_seed_demo_data_creates_user1_idempotently(self):
+        ok1, _ = seed.seed_demo_data()
+        ok2, _ = seed.seed_demo_data()
+        self.assertTrue(ok1)
+        self.assertTrue(ok2)
+
+        logged_in, msg, user = auth.login_user("user1@splitsync.app", "password123")
+        self.assertTrue(logged_in, msg)
+        self.assertEqual(user["name"], "user1")
 
 
 if __name__ == "__main__":

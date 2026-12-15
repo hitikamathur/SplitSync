@@ -13,8 +13,9 @@ from logic import format_inr, compact_money, CATEGORIES
 import seed
 import styles
 
-# Initialize SQLite database and run migrations
+# Initialize SQLite database, run migrations, and seed sample user if needed
 database.init_db()
+seed.seed_demo_data()
 
 # Page configuration
 st.set_page_config(

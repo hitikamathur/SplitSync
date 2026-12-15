@@ -2,6 +2,15 @@
 
 SplitSync is a group expense-sharing app built with Python, Streamlit, and SQLite. It supports group expenses, configurable splits, balances, debt simplification, settlements, payment reminders, budgets, and spending summaries.
 
+## Live Demo & Sample Credentials
+
+- **Live App:** https://splitsync-fpc7tehaae6ihe2jmnnf5e.streamlit.app/
+- **Username:** `user1`
+- **Email:** `user1@splitsync.app`
+- **Password:** `password123`
+
+On startup, `seed.py` automatically seeds `user1` (`user1@splitsync.app`) along with sample groupmates (`Aarav` and `Maya`) and a `"Sample Weekend Trip"` group so you can explore balances, splits, settlements, and analytics right away. You can also register your own account from the **Create Account** tab.
+
 ## Run locally
 
 1. Create and activate a Python virtual environment.
@@ -35,5 +44,5 @@ Payment reminders use a simulated delivery mode by default. To enable SMTP, set 
 - `logic.py`: expense splits, balances, settlements, reminders, and budgets.
 - `email_service.py`: simulated and optional SMTP reminder delivery.
 - `styles.py`: app styling.
-- `seed.py`: demo seeding entry point (currently disabled).
+- `seed.py`: idempotent sample user (`user1`) and trip data seeding.
 - `tests/`: focused checks for split calculations, balances, and email rendering.
